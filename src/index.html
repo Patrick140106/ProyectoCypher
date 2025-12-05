@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SecureVault - Sistema de Encriptación</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-dark text-light"> 
+    
+    <main class="container d-flex flex-column align-items-center justify-content-center min-vh-100 py-5">
+      
+      <!-- =========================================
+           SECCIÓN 1: HERRAMIENTA PRINCIPAL (BÓVEDA)
+           ========================================= -->
+      <div class="vault-container p-5 border border-secondary rounded-3 shadow-lg bg-secondary bg-opacity-25 mb-5" style="max-width: 600px; width: 100%;">
+        
+        <div class="text-center mb-4">
+          <h1 class="display-5 fw-bold text-uppercase warning-text">SecureVault</h1>
+          <p class="lead">Sistema de Seguridad Bancaria</p>
+        </div>
+
+        <!-- Panel de Control -->
+        <section class="controls">
+          
+          <!-- 1. Offset -->
+          <div class="mb-3">
+            <label for="offset" class="form-label fw-bold">1. Clave de Seguridad (Desplazamiento):</label>
+            <input type="number" id="offset" class="form-control form-control-lg font-monospace" min="1" placeholder="Ej. 33">
+            <div class="form-text text-light opacity-75">Ingrese el código numérico de encriptación.</div>
+          </div>
+
+          <!-- 2. Mensaje (Datos Confidenciales) -->
+          <div class="mb-3">
+            <label for="message" class="form-label fw-bold">2. Datos Confidenciales (Solo Mayúsculas):</label>
+            <textarea id="message" class="form-control font-monospace" rows="3" placeholder="INGRESE DATOS A PROTEGER..."></textarea>
+          </div>
+
+          <!-- 3. Botones -->
+          <div class="d-grid gap-2 d-md-flex justify-content-md-center mb-4">
+            <button id="cipher-btn" class="btn btn-success btn-lg px-4">🔒 BLOQUEAR (Cifrar)</button>
+            <button id="decipher-btn" class="btn btn-danger btn-lg px-4">🔓 DESBLOQUEAR (Descifrar)</button>
+          </div>
+
+        </section>
+
+        <!-- 4. Pantalla de Resultado -->
+        <section class="result-area">
+          <label for="result" class="form-label fw-bold">Estado de la Transmisión:</label>
+          <div class="input-group">
+            <textarea id="result" class="form-control font-monospace bg-black text-success border-success" rows="3" readonly placeholder="ESPERANDO TRANSMISIÓN..."></textarea>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SEPARADOR VISUAL -->
+      <hr class="w-75 my-5 border-secondary opacity-50">
+
+      <!-- =========================================
+           SECCIÓN 2: MINI JUEGO (EL DESAFÍO SMART-YALE)
+           ========================================= -->
+      <div class="game-container text-center mx-auto" style="max-width: 600px;">
+        <h2 class="h4 text-warning mb-4" style="text-shadow: 0 0 10px #fbbf24;">🔐 DESAFÍO: Smart Security</h2>
+        
+        <div class="card bg-dark border-info mb-4 text-start shadow">
+          <div class="card-header bg-info text-dark fw-bold">📱 Recuperación de Sistema</div>
+          <div class="card-body text-light font-monospace">
+            <p class="mb-2">Sistema biométrico dañado. Ingrese contraseña manual.</p>
+            <ul class="list-unstyled ms-2 border-start border-info ps-3">
+              <li class="mb-3">
+                ⚠️ <strong>Offset (Desplazamiento):</strong><br>
+                "Es igual al número de lados de un triángulo."
+              </li>
+              <li>
+                🔡 <strong>Código Encriptado:</strong><br>
+                Busca las letras MAYÚSCULAS en esta frase:<br>
+                <span class="fs-5 text-warning">"nUnCa podRas aBrirME"</span>
+              </li>
+            </ul>
+            <hr class="border-secondary">
+            <small class="text-secondary fst-italic">-> Usa la herramienta de arriba para descifrar las letras encontradas usando el offset del triángulo.</small>
+          </div>
+        </div>
+
+        <!-- EL VISUAL DE LA CAJA FUERTE  -->
+        <div class="safe-box-wrapper mx-auto mb-4">
+          <div class="safe-box">
+            
+            <!-- CONTENIDO: EL TESORO -->
+            <div class="safe-content flex-column">
+              <div class="treasure-glow"></div> 
+              <div class="prize-icons">
+                💎👑💍
+                <br>
+                💰🏦💰
+              </div>
+              <div class="prize-text mt-2 text-white fw-bold bg-dark px-3 rounded">¡ACCESO CONCEDIDO!</div>
+            </div>
+
+            <!-- LA PUERTA  -->
+            <div class="safe-door" id="safe-door">
+              
+              <!-- 1. Sticker -->
+              <div class="safe-sticker">SMART LOCK<br>SYSTEM</div>
+              
+              <!-- 2. Manija Plateada -->
+              <div class="safe-handle-group">
+                <div class="handle-base"></div>
+                <div class="handle-bar"></div>
+              </div>
+
+              <!-- 3. Logo Yale  -->
+              <div class="safe-brand">Yale</div>
+
+              <!-- 4. PANTALLA TÁCTIL -->
+              <div class="safe-touch-panel">
+                <div class="touch-screen">
+                  <span class="lock-icon">🔒</span>
+                  <span class="status-text">LOCKED</span>
+                </div>
+                <div class="fingerprint-sensor"></div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Input del juego -->
+        <div class="input-group mb-3">
+          <input type="text" id="game-code" class="form-control font-monospace text-center text-uppercase" placeholder="ESCRIBE AQUÍ LA PALABRA DESCIFRADA">
+          <button class="btn btn-info fw-bold" id="btn-open-safe">🔓 INGRESAR CÓDIGO</button>
+        </div>
+        <p id="game-feedback" class="text-danger fw-bold small"></p>
+
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="index.js" type="module"></script>
+  </body>
+</html>
